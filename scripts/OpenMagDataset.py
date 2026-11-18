@@ -12,5 +12,5 @@ macros.put('MAGNET_SOURCE_ID', source_id)
 macros.put('GROUP', 'mag')
 macros.put('CONFFILE', MacroHandler.replace(provider, '$(CONFFILE)'))
 macros.put('FACILITY', MacroHandler.replace(provider, '$(FACILITY=ALL)'))
-filename = 'restore/restore.bob' if widget.getPropertyValue('name') == 'RestoreBtn' else 'pretune/pretune.bob'
+filename = 'restore/restore.bob' if widget.getPropertyValue('name') == 'RestoreBtn' else 'pretune-redd/pretune.bob'
 ScriptUtil.openDisplay(widget, filename, 'WINDOW', macros)

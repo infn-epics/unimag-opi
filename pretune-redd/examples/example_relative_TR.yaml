@@ -1,0 +1,12 @@
+# Example RELATIVE pretune: change of the TR quadrupoles in 5 steps
+format: pretune-redd/1
+type: relative
+description: "Example: QUATR001-003 +2/-1.5/+1 A"
+author: ""
+created: ""
+steps: 5
+unit: A
+elements:
+  - {name: "QUATR001", prefix: "DAFNE:TL:MAG:OCEME642", delta: 2.0}
+  - {name: "QUATR002", prefix: "DAFNE:TL:MAG:OCEME642", delta: -1.5}
+  - {name: "QUATR003", prefix: "DAFNE:TL:MAG:OCEME642", delta: 1.0}

@@ -1,0 +1,1175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<display version="2.0.0">
+  <name>REDD - Pretune</name>
+  <width>1400</width>
+  <height>856</height>
+  <background_color>
+    <color red="250" green="250" blue="252">
+    </color>
+  </background_color>
+  <widget type="rectangle" version="2.0.0">
+    <name>sfondo_testata</name>
+    <width>1400</width>
+    <height>50</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="180" green="185" blue="195">
+      </color>
+    </line_color>
+    <background_color>
+      <color red="25" green="55" blue="100">
+      </color>
+    </background_color>
+    <corner_width>8</corner_width>
+    <corner_height>8</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>titolo</name>
+    <text>REDD  ·  Magnet pretune</text>
+    <x>16</x>
+    <y>8</y>
+    <width>700</width>
+    <height>34</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="20.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_modo</name>
+    <text>...</text>
+    <x>1170</x>
+    <y>10</y>
+    <width>215</width>
+    <height>30</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15.0">
+      </font>
+    </font>
+    <background_color>
+      <color red="200" green="200" blue="200">
+      </color>
+    </background_color>
+    <transparent>false</transparent>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>SIMULATION: local loc:// PVs (nothing is written to the machine). MACHINE: PVs &lt;P&gt;:&lt;R&gt;:CURRENT_SP, steps applied with magapply. Set with "simulation" in pretune_config.yaml.</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_tfile</name>
+    <text>File</text>
+    <x>12</x>
+    <y>60</y>
+    <width>40</width>
+    <height>28</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="30" green="30" blue="30">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>pt_file</name>
+    <pv_name>loc://pt_file_$(DID)("")</pv_name>
+    <x>55</x>
+    <y>60</y>
+    <width>690</width>
+    <height>28</height>
+    <show_units>false</show_units>
+    <tooltip>Pretune file to load (.yaml), restore CSV (.csv) or machine dataset (.dat, ...). Relative paths: pretune_dir of the configuration.</tooltip>
+  </widget>
+  <widget type="fileselector" version="2.0.0">
+    <name>sel_file</name>
+    <pv_name>loc://pt_file_$(DID)("")</pv_name>
+    <x>750</x>
+    <y>60</y>
+    <width>32</width>
+    <height>28</height>
+    <tooltip>Choose a file...</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_carica</name>
+    <actions>
+      <action type="execute">
+        <description>Load</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Load</text>
+    <x>790</x>
+    <y>59</y>
+    <width>95</width>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>Load the file given in the File field</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_salva</name>
+    <actions>
+      <action type="execute">
+        <description>Save</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Save</text>
+    <x>890</x>
+    <y>59</y>
+    <width>95</width>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>Save to the current file (asks for a name if the dataset has no file yet)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_salva_come</name>
+    <actions>
+      <action type="execute">
+        <description>Save as...</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Save as...</text>
+    <x>990</x>
+    <y>59</y>
+    <width>125</width>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>Save the dataset to a new .yaml file</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_nuovo</name>
+    <actions>
+      <action type="execute">
+        <description>New</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>New</text>
+    <x>1120</x>
+    <y>59</y>
+    <width>95</width>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>New empty pretune dataset</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_file</name>
+    <text></text>
+    <x>14</x>
+    <y>92</y>
+    <width>1370</width>
+    <font>
+      <font family="Liberation Sans" style="ITALIC" size="11.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="70" green="70" blue="70">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>Current file (* = unsaved changes)</tooltip>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>pannello_ricerca</name>
+    <x>10</x>
+    <y>118</y>
+    <width>420</width>
+    <height>560</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="180" green="185" blue="195">
+      </color>
+    </line_color>
+    <background_color>
+      <color red="242" green="244" blue="247">
+      </color>
+    </background_color>
+    <corner_width>8</corner_width>
+    <corner_height>8</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_tricerca</name>
+    <text>Search elements</text>
+    <x>22</x>
+    <y>124</y>
+    <width>250</width>
+    <height>24</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="25" green="55" blue="100">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>pt_cerca</name>
+    <pv_name>loc://pt_cerca_$(DID)("")</pv_name>
+    <x>22</x>
+    <y>152</y>
+    <width>300</width>
+    <height>28</height>
+    <show_units>false</show_units>
+    <tooltip>Text searched in name, zone, function or PV prefix (press Enter). Several space-separated terms = union; * ? [..] = wildcards on the name; re:&lt;expression&gt; = regex.</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_nris</name>
+    <text></text>
+    <x>326</x>
+    <y>152</y>
+    <width>96</width>
+    <height>28</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="12.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="30" green="30" blue="30">
+      </color>
+    </foreground_color>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>results / elements available</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_hricerca</name>
+    <text>E.g.: QUATR  |  QUA?-00[1-3]  |  ACCUMULATOR  |  CHH* CVV*  |  re:^SPT</text>
+    <x>22</x>
+    <y>182</y>
+    <width>400</width>
+    <height>22</height>
+    <font>
+      <font family="Liberation Sans" style="ITALIC" size="11.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="90" green="90" blue="90">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="table" version="2.0.0">
+    <name>tbl_risultati</name>
+    <x>22</x>
+    <y>208</y>
+    <width>398</width>
+    <height>414</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <columns>
+      <column>
+        <name>Element</name>
+        <width>92</width>
+        <editable>false</editable>
+      </column>
+      <column>
+        <name>Zone</name>
+        <width>88</width>
+        <editable>false</editable>
+      </column>
+      <column>
+        <name>Func.</name>
+        <width>46</width>
+        <editable>false</editable>
+      </column>
+      <column>
+        <name>PV prefix</name>
+        <width>164</width>
+        <editable>false</editable>
+      </column>
+    </columns>
+    <editable>false</editable>
+    <row_selection_mode>true</row_selection_mode>
+    <selection_pv>loc://pt_selris_$(DID)&lt;VTable&gt;</selection_pv>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_aggiungi_sel</name>
+    <actions>
+      <action type="execute">
+        <description>Add selected  &gt;&gt;</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Add selected  &gt;&gt;</text>
+    <x>22</x>
+    <y>630</y>
+    <width>196</width>
+    <height>34</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>Add the selected elements to the pretune (Ctrl/Shift for multiple selection)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_aggiungi_tutti</name>
+    <actions>
+      <action type="execute">
+        <description>Add all results</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Add all results</text>
+    <x>224</x>
+    <y>630</y>
+    <width>196</width>
+    <height>34</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>Add all search results to the pretune</tooltip>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>pannello_dataset</name>
+    <x>440</x>
+    <y>118</y>
+    <width>950</width>
+    <height>560</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="180" green="185" blue="195">
+      </color>
+    </line_color>
+    <background_color>
+      <color red="242" green="244" blue="247">
+      </color>
+    </background_color>
+    <corner_width>8</corner_width>
+    <corner_height>8</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_tdataset</name>
+    <text>Pretune dataset</text>
+    <x>452</x>
+    <y>124</y>
+    <width>200</width>
+    <height>24</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="25" green="55" blue="100">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_nel</name>
+    <text></text>
+    <x>655</x>
+    <y>124</y>
+    <width>130</width>
+    <height>24</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="12.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="30" green="30" blue="30">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_ttipo</name>
+    <text>Type</text>
+    <x>800</x>
+    <y>124</y>
+    <width>40</width>
+    <height>24</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="30" green="30" blue="30">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_tipo</name>
+    <text>undefined</text>
+    <x>840</x>
+    <y>122</y>
+    <width>170</width>
+    <height>28</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="14.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="200" green="200" blue="200">
+      </color>
+    </background_color>
+    <transparent>false</transparent>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+    <tooltip>ABSOLUTE: final values defined. RELATIVE: deltas defined. The type follows from how the values are defined.</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_tnstep</name>
+    <text>Steps</text>
+    <x>1040</x>
+    <y>124</y>
+    <width>70</width>
+    <height>24</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="30" green="30" blue="30">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>pt_nstep</name>
+    <pv_name>loc://pt_nstep_$(DID)(10)</pv_name>
+    <x>1110</x>
+    <y>122</y>
+    <width>80</width>
+    <height>28</height>
+    <format>1</format>
+    <precision>0</precision>
+    <show_units>false</show_units>
+    <tooltip>Number of steps dividing the interval (final set - current set) or the delta</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_tdescr</name>
+    <text>Description</text>
+    <x>452</x>
+    <y>158</y>
+    <width>95</width>
+    <height>26</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="30" green="30" blue="30">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>pt_descr</name>
+    <pv_name>loc://pt_descr_$(DID)("")</pv_name>
+    <x>550</x>
+    <y>157</y>
+    <width>828</width>
+    <height>28</height>
+    <show_units>false</show_units>
+    <tooltip>Description saved in the pretune file</tooltip>
+  </widget>
+  <widget type="table" version="2.0.0">
+    <name>tbl_pretune</name>
+    <x>452</x>
+    <y>192</y>
+    <width>926</width>
+    <height>370</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <columns>
+      <column>
+        <name>Element</name>
+        <width>110</width>
+        <editable>false</editable>
+      </column>
+      <column>
+        <name>Start / current</name>
+        <width>108</width>
+        <editable>false</editable>
+      </column>
+      <column>
+        <name>Final</name>
+        <width>100</width>
+        <editable>false</editable>
+      </column>
+      <column>
+        <name>Δ total</name>
+        <width>95</width>
+        <editable>false</editable>
+      </column>
+      <column>
+        <name>Δ / step</name>
+        <width>90</width>
+        <editable>false</editable>
+      </column>
+      <column>
+        <name>Set at step k</name>
+        <width>100</width>
+        <editable>false</editable>
+      </column>
+      <column>
+        <name>SP read</name>
+        <width>100</width>
+        <editable>false</editable>
+      </column>
+      <column>
+        <name>RB read</name>
+        <width>100</width>
+        <editable>false</editable>
+      </column>
+      <column>
+        <name>Notes</name>
+        <width>120</width>
+        <editable>false</editable>
+      </column>
+    </columns>
+    <editable>false</editable>
+    <row_selection_mode>true</row_selection_mode>
+    <selection_pv>loc://pt_selpt_$(DID)&lt;VTable&gt;</selection_pv>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_tvalore</name>
+    <text>Value [A]</text>
+    <x>452</x>
+    <y>572</y>
+    <width>82</width>
+    <height>28</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="30" green="30" blue="30">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>pt_valore</name>
+    <pv_name>loc://pt_valore_$(DID)(0)</pv_name>
+    <x>535</x>
+    <y>571</y>
+    <height>30</height>
+    <show_units>false</show_units>
+    <tooltip>Value used by "Set FINAL" (target value) or "Set DELTA" (algebraic change)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_imposta_finale</name>
+    <actions>
+      <action type="execute">
+        <description>Set FINAL</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Set FINAL</text>
+    <x>645</x>
+    <y>570</y>
+    <width>150</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="205" green="220" blue="245">
+      </color>
+    </background_color>
+    <tooltip>Target value for the selected rows -&gt; ABSOLUTE pretune</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_imposta_delta</name>
+    <actions>
+      <action type="execute">
+        <description>Set DELTA</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Set DELTA</text>
+    <x>800</x>
+    <y>570</y>
+    <width>170</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="230" green="215" blue="245">
+      </color>
+    </background_color>
+    <tooltip>Change with respect to the current set for the selected rows -&gt; RELATIVE pretune</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_finale_attuale</name>
+    <actions>
+      <action type="execute">
+        <description>Final = current</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Final = current</text>
+    <x>975</x>
+    <y>570</y>
+    <width>135</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>Copy the current setpoint as final value (starting point to edit an absolute pretune)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_azzera</name>
+    <actions>
+      <action type="execute">
+        <description>Clear values</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Clear values</text>
+    <x>1115</x>
+    <y>570</y>
+    <width>120</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>Clear final value / delta of the selected rows</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_rimuovi</name>
+    <actions>
+      <action type="execute">
+        <description>Remove rows</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Remove rows</text>
+    <x>1240</x>
+    <y>570</y>
+    <width>138</width>
+    <height>32</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>Remove the selected rows from the dataset</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_hdataset</name>
+    <text>Final value -&gt; ABSOLUTE pretune;  delta -&gt; RELATIVE pretune (they cannot be mixed). Commands act on the selected rows; with no selection, on all rows (after confirmation). "Start / current" = SP read (preview) or the set captured when arming.</text>
+    <x>452</x>
+    <y>608</y>
+    <width>926</width>
+    <height>66</height>
+    <font>
+      <font family="Liberation Sans" style="ITALIC" size="11.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="90" green="90" blue="90">
+      </color>
+    </foreground_color>
+  </widget>
+  <widget type="rectangle" version="2.0.0">
+    <name>pannello_esecuzione</name>
+    <x>10</x>
+    <y>686</y>
+    <width>1380</width>
+    <height>166</height>
+    <line_width>1</line_width>
+    <line_color>
+      <color red="180" green="185" blue="195">
+      </color>
+    </line_color>
+    <background_color>
+      <color red="242" green="244" blue="247">
+      </color>
+    </background_color>
+    <corner_width>8</corner_width>
+    <corner_height>8</corner_height>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_tesec</name>
+    <text>Execution</text>
+    <x>22</x>
+    <y>692</y>
+    <width>150</width>
+    <height>24</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="25" green="55" blue="100">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_leggi</name>
+    <actions>
+      <action type="execute">
+        <description>Read values</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Read values</text>
+    <x>22</x>
+    <y>720</y>
+    <width>140</width>
+    <height>36</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>Read setpoint and readback of the dataset elements</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_arma</name>
+    <actions>
+      <action type="execute">
+        <description>ARM (capture current set)</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>ARM (capture current set)</text>
+    <x>167</x>
+    <y>720</y>
+    <width>215</width>
+    <height>36</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="250" green="225" blue="120">
+      </color>
+    </background_color>
+    <tooltip>Check that the power supplies are ON, capture the current setpoints as step 0, check the limits (deployment configuration + pretune_config.yaml) and enable the steps</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_disarma</name>
+    <actions>
+      <action type="execute">
+        <description>Disarm</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Disarm</text>
+    <x>387</x>
+    <y>720</y>
+    <height>36</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>End the pretune (the magnets stay where they are)</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_tritardo</name>
+    <text>Delay [s]</text>
+    <x>505</x>
+    <y>724</y>
+    <width>85</width>
+    <height>28</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="30" green="30" blue="30">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="textentry" version="3.0.0">
+    <name>pt_ritardo</name>
+    <pv_name>loc://pt_ritardo_$(DID)(2)</pv_name>
+    <x>590</x>
+    <y>723</y>
+    <width>70</width>
+    <height>30</height>
+    <format>1</format>
+    <precision>1</precision>
+    <show_units>false</show_units>
+    <tooltip>Pause between steps in automatic execution</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_step_indietro</name>
+    <actions>
+      <action type="execute">
+        <description>Step  -1</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Step  -1</text>
+    <x>22</x>
+    <y>764</y>
+    <width>110</width>
+    <height>36</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>Go back to the previous step</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_step_avanti</name>
+    <actions>
+      <action type="execute">
+        <description>Step  +1</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Step  +1</text>
+    <x>137</x>
+    <y>764</y>
+    <width>110</width>
+    <height>36</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="190" green="230" blue="190">
+      </color>
+    </background_color>
+    <tooltip>Apply the next step (a relative pretune can go beyond the last step)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_esegui_fine</name>
+    <actions>
+      <action type="execute">
+        <description>Run to the end</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Run to the end</text>
+    <x>252</x>
+    <y>764</y>
+    <width>170</width>
+    <height>36</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>Apply the remaining steps in sequence, with the given delay</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_torna_inizio</name>
+    <actions>
+      <action type="execute">
+        <description>Back to start</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>Back to start</text>
+    <x>427</x>
+    <y>764</y>
+    <width>140</width>
+    <height>36</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="225" green="228" blue="233">
+      </color>
+    </background_color>
+    <tooltip>Bring the magnets gradually back to the starting set (step 0)</tooltip>
+  </widget>
+  <widget type="action_button" version="3.0.0">
+    <name>cmd_stop</name>
+    <actions>
+      <action type="execute">
+        <description>STOP</description>
+        <script file="pt_cmd.py">
+        </script>
+      </action>
+    </actions>
+    <text>STOP</text>
+    <x>572</x>
+    <y>764</y>
+    <width>110</width>
+    <height>36</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="255" green="255" blue="255">
+      </color>
+    </foreground_color>
+    <background_color>
+      <color red="215" green="50" blue="50">
+      </color>
+    </background_color>
+    <tooltip>Stop the automatic execution after the current step</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_step</name>
+    <text>not armed</text>
+    <x>22</x>
+    <y>810</y>
+    <width>300</width>
+    <height>34</height>
+    <font>
+      <font family="Liberation Sans" style="BOLD" size="15.0">
+      </font>
+    </font>
+    <background_color>
+      <color red="200" green="200" blue="200">
+      </color>
+    </background_color>
+    <transparent>false</transparent>
+    <horizontal_alignment>1</horizontal_alignment>
+    <vertical_alignment>1</vertical_alignment>
+  </widget>
+  <widget type="progressbar" version="2.0.0">
+    <name>barra_step</name>
+    <pv_name>loc://pt_prog_$(DID)(0)</pv_name>
+    <x>330</x>
+    <y>814</y>
+    <width>352</width>
+    <height>26</height>
+    <fill_color>
+      <color red="60" green="170" blue="80">
+      </color>
+    </fill_color>
+    <limits_from_pv>false</limits_from_pv>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>lbl_log</name>
+    <text></text>
+    <x>700</x>
+    <y>694</y>
+    <width>680</width>
+    <height>150</height>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="11.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="20" green="20" blue="20">
+      </color>
+    </foreground_color>
+    <transparent>false</transparent>
+    <tooltip>Messages (newest first). Operations are recorded in the log file.</tooltip>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>script_ingressi</name>
+    <text></text>
+    <width>1</width>
+    <height>1</height>
+    <visible>false</visible>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="30" green="30" blue="30">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+    <scripts>
+      <script file="pt_inputs.py" check_connections="false">
+        <pv_name>loc://pt_cerca_$(DID)("")</pv_name>
+        <pv_name>loc://pt_nstep_$(DID)(10)</pv_name>
+        <pv_name>loc://pt_valore_$(DID)(0)</pv_name>
+        <pv_name>loc://pt_ritardo_$(DID)(2)</pv_name>
+        <pv_name>loc://pt_descr_$(DID)("")</pv_name>
+        <pv_name>loc://pt_file_$(DID)("")</pv_name>
+      </script>
+    </scripts>
+  </widget>
+  <widget type="label" version="2.0.0">
+    <name>script_selezione</name>
+    <text></text>
+    <x>1</x>
+    <width>1</width>
+    <height>1</height>
+    <visible>false</visible>
+    <font>
+      <font family="Liberation Sans" style="REGULAR" size="13.0">
+      </font>
+    </font>
+    <foreground_color>
+      <color red="30" green="30" blue="30">
+      </color>
+    </foreground_color>
+    <vertical_alignment>1</vertical_alignment>
+    <scripts>
+      <script file="pt_selection.py" check_connections="false">
+        <pv_name>loc://pt_selris_$(DID)&lt;VTable&gt;</pv_name>
+        <pv_name>loc://pt_selpt_$(DID)&lt;VTable&gt;</pv_name>
+      </script>
+    </scripts>
+  </widget>
+</display>

@@ -1,0 +1,13 @@
+# Example ABSOLUTE pretune: Accumulator quadrupole families to given final values in 8 steps
+# (unipolar power supplies: the command is the current magnitude)
+format: pretune-redd/1
+type: absolute
+description: "Example: QUAA families to a test working point"
+author: ""
+created: ""
+steps: 8
+unit: A
+elements:
+  - {name: "QUAA-001", prefix: "ACC:MAG:DANFYSIK", final: 251.0}
+  - {name: "QUAA-002", prefix: "ACC:MAG:DANFYSIK", final: 282.0}
+  - {name: "QUAA-003", prefix: "ACC:MAG:DANFYSIK", final: 248.5}

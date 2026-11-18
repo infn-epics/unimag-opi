@@ -1,0 +1,70 @@
+# =============================================================================
+# REDD Pretune window configuration (opi/accumulator/pretune)
+# Relative paths are relative to this folder. ${VAR} = environment variable
+# (OPIDATA is set by opi/start.sh; when it is missing the home folder is used).
+# Another configuration can be selected with the PT_CONFIG macro.
+# =============================================================================
+
+# true  -> local loc:// PVs initialized from simulation_dataset: no machine PV
+#          is read or written (to try the window safely)
+# false -> real PVs <prefix>:<name>:CURRENT_SP / CURRENT_RB / STATE_RB
+simulation: true
+
+# Elements: epik8s deployment configuration (as in the unimag-opi windows).
+# values.yaml automatically merges the values-*.yaml files of the same folder.
+conffile: ../../../../deploy/values.yaml
+facility: REDD                 # ALL = every facility
+group: mag
+epik8s_scripts: ../../Scripts     # epik8sutil.py, magapply.py
+
+pv_setpoint: "{prefix}:{nome}:CURRENT_SP"
+pv_readback: "{prefix}:{nome}:CURRENT_RB"
+pv_state: "{prefix}:{nome}:STATE_RB"
+pv_setpoint_sim: "loc://pretune_sim:{prefix}:{nome_pv}"
+pv_readback_sim: "loc://pretune_sim:{prefix}:{nome_pv}"
+
+# When arming, every power supply must be ON (STATE_RB): the pretune only moves
+# currents, it never switches supplies on or off.
+require_state_on: true
+
+# Limits from ps.current.max and ps.polarity of the deployment configuration:
+# unipolar -> [0, max] (the command is the current magnitude), otherwise [-max, max]
+limits_from_configuration: true
+
+# Optional additional element lists (lines "NAME description")
+extra_element_lists: []
+
+simulation_dataset: sim_valori_iniziali.csv
+
+pretune_dir: ${OPIDATA}/redd-pretune
+log_file: ${OPIDATA}/redd-pretune/pretune.log
+
+default_steps: 10
+default_delay_s: 2.0
+
+# Before each step: |SP read - SP expected| <= consistency_tolerance [A]
+consistency_tolerance: 0.05
+# After each step: wait (magapply) until |RB - SP| <= readback_tolerance, up to the timeout
+wait_readback: true
+readback_tolerance: 0.5
+readback_timeout_s: 30.0
+
+pv_timeout_ms: 2000
+number_format: "%.3f"
+
+# Imported .dat datasets: signed = '-' polarity sign applied, as_is = value as written
+# (unipolar power supplies always use the magnitude)
+dat_current: signed
+
+max_results: 500
+
+# Additional limits (pattern with wildcards on the name). max_step = maximum
+# change per step [A]; min / max are also accepted. INDICATIVE VALUES, to be checked.
+limits:
+  - {pattern: "CHH*", max_step: 1.0}
+  - {pattern: "CVV*", max_step: 1.0}
+  - {pattern: "QUA*", max_step: 10}
+  - {pattern: "SXP*", max_step: 10}
+  - {pattern: "DH*", max_step: 20}
+  - {pattern: "DV*", max_step: 10}
+  - {pattern: "SPT*", max_step: 50}

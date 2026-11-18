@@ -42,7 +42,7 @@
       </action>
       <action type="open_display">
         <description>Pretune</description>
-        <file>pretune/pretune.bob</file>
+        <file>pretune-redd/pretune.bob</file>
         <target>window</target>
       </action>
       <action type="open_sar_filter">
