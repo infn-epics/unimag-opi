@@ -184,6 +184,21 @@
       <y>22</y>
       <width>80</width>
     </widget>
+    <widget type="label" version="2.0.0">
+      <name>Label_RegMode</name>
+      <text>Regulation Mode</text>
+      <x>2</x>
+      <y>162</y>
+      <width>130</width>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>RegMode</name>
+      <pv_name>$(P):$(R):REG_MODE</pv_name>
+      <x>142</x>
+      <y>162</y>
+      <horizontal_alignment>1</horizontal_alignment>
+      <tooltip>NONE = output off, CV = constant voltage, CC = constant current (normal for a magnet)</tooltip>
+    </widget>
   </widget>
   <widget type="group" version="3.0.0">
     <name>Control</name>
