@@ -39,6 +39,21 @@ software state, reported in `STATE_SM` (`SPNOTSET` / `STATENOTSET`, see below).
 Only the Hazemeyer CITBus cubicle, which has no `STATE_SM`, still reports a
 state not reached in `STATE_RB` as `7 ST_NOT_REACHED` (MAJOR).
 
+A supply running in its normal regulation mode is `1 ON`, not a device
+specific state. The TTI IOC, for example, reports constant-current (CC) or
+constant-voltage (CV) regulation as `ON` (a magnet is always in CC) and gives
+`FAULT` only on an over-voltage / over-current protection trip. The
+regulation mode is published separately, informational only and without
+alarm, in `$(P):$(R):REG_MODE`:
+
+| Value | State | Meaning |
+|-------|-------|---------|
+| 0 | `NONE` | Output off |
+| 1 | `CV` | Constant voltage (voltage limit reached) |
+| 2 | `CC` | Constant current (normal operation for a magnet) |
+
+`REG_MODE` is shown in the TTI control panel (`tti/tti_ps.bob`).
+
 #### UNIMAG Configuration
 
 | Parameter | Description | Default | Units |
