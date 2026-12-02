@@ -162,6 +162,53 @@ else:
       <horizontal_alignment>1</horizontal_alignment>
       <actions>
       </actions>
+      <tooltip>$(pv_name)
+$(pv_value)
+settable range: see MAX / MIN on the right (DRVH / DRVL)</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>CurrentMax</name>
+      <pv_name>$(P):$(R):CURRENT_SP.DRVH</pv_name>
+      <x>64</x>
+      <y>2</y>
+      <width>34</width>
+      <height>13</height>
+      <font>
+        <font family="Liberation Sans" style="REGULAR" size="9.0">
+        </font>
+      </font>
+      <format>1</format>
+      <precision>1</precision>
+      <show_units>false</show_units>
+      <transparent>true</transparent>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <wrap_words>false</wrap_words>
+      <tooltip>MAX settable current (CURRENT_SP.DRVH)
+$(pv_value)</tooltip>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>CurrentMin</name>
+      <pv_name>$(P):$(R):CURRENT_SP.DRVL</pv_name>
+      <x>64</x>
+      <y>15</y>
+      <width>34</width>
+      <height>13</height>
+      <font>
+        <font family="Liberation Sans" style="REGULAR" size="9.0">
+        </font>
+      </font>
+      <format>1</format>
+      <precision>1</precision>
+      <show_units>false</show_units>
+      <transparent>true</transparent>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <wrap_words>false</wrap_words>
+      <tooltip>MIN settable current (CURRENT_SP.DRVL)
+$(pv_value)</tooltip>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
   </widget>
   <widget type="action_button" version="3.0.0">

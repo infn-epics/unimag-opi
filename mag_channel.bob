@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <display version="2.0.0">
   <name>MagnetChannel</name>
-  <width>570</width>
+  <width>606</width>
   <height>30</height>
   <widget type="group" version="3.0.0">
     <name>Readout</name>
@@ -97,7 +97,7 @@ $(actions)</tooltip>
   <widget type="group" version="3.0.0">
     <name>Settings</name>
     <x>320</x>
-    <width>250</width>
+    <width>286</width>
     <height>30</height>
     <style>2</style>
     <widget type="action_button" version="3.0.0">
@@ -110,7 +110,7 @@ $(actions)</tooltip>
         </action>
       </actions>
       <pv_name>$(P):$(R):STATE_SP</pv_name>
-      <x>64</x>
+      <x>100</x>
       <y>1</y>
       <width>46</width>
       <height>25</height>
@@ -136,6 +136,53 @@ $(actions)</tooltip>
       <horizontal_alignment>1</horizontal_alignment>
       <actions>
       </actions>
+      <tooltip>$(pv_name)
+$(pv_value)
+settable range: see MAX / MIN on the right (DRVH / DRVL)</tooltip>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>CurrentMax</name>
+      <pv_name>$(P):$(R):CURRENT_SP.DRVH</pv_name>
+      <x>64</x>
+      <y>2</y>
+      <width>34</width>
+      <height>13</height>
+      <font>
+        <font family="Liberation Sans" style="REGULAR" size="9.0">
+        </font>
+      </font>
+      <format>1</format>
+      <precision>1</precision>
+      <show_units>false</show_units>
+      <transparent>true</transparent>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <wrap_words>false</wrap_words>
+      <tooltip>MAX settable current (CURRENT_SP.DRVH)
+$(pv_value)</tooltip>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
+    </widget>
+    <widget type="textupdate" version="2.0.0">
+      <name>CurrentMin</name>
+      <pv_name>$(P):$(R):CURRENT_SP.DRVL</pv_name>
+      <x>64</x>
+      <y>15</y>
+      <width>34</width>
+      <height>13</height>
+      <font>
+        <font family="Liberation Sans" style="REGULAR" size="9.0">
+        </font>
+      </font>
+      <format>1</format>
+      <precision>1</precision>
+      <show_units>false</show_units>
+      <transparent>true</transparent>
+      <horizontal_alignment>2</horizontal_alignment>
+      <vertical_alignment>1</vertical_alignment>
+      <wrap_words>false</wrap_words>
+      <tooltip>MIN settable current (CURRENT_SP.DRVL)
+$(pv_value)</tooltip>
+      <border_alarm_sensitive>false</border_alarm_sensitive>
     </widget>
     <widget type="action_button" version="3.0.0">
       <name>ON_1</name>
@@ -147,7 +194,7 @@ $(actions)</tooltip>
         </action>
       </actions>
       <pv_name>$(P):$(R):STATE_SP</pv_name>
-      <x>111</x>
+      <x>147</x>
       <y>1</y>
       <width>46</width>
       <height>25</height>
@@ -173,7 +220,7 @@ $(actions)</tooltip>
         </action>
       </actions>
       <text>Ctrl</text>
-      <x>205</x>
+      <x>241</x>
       <y>1</y>
       <width>40</width>
       <height>25</height>
@@ -200,7 +247,7 @@ $(actions)</tooltip>
         </action>
       </actions>
       <pv_name>$(P):$(R):STATE_SP</pv_name>
-      <x>158</x>
+      <x>194</x>
       <y>1</y>
       <width>46</width>
       <height>25</height>
