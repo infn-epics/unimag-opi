@@ -321,9 +321,9 @@
         </action>
       </actions>
       <text>OFF</text>
-      <x>20</x>
+      <x>10</x>
       <y>43</y>
-      <width>130</width>
+      <width>108</width>
       <height>35</height>
       <font>
         <font family="Liberation Sans" style="BOLD" size="14.0">
@@ -346,9 +346,9 @@
         </action>
       </actions>
       <text>STANDBY</text>
-      <x>165</x>
+      <x>128</x>
       <y>43</y>
-      <width>130</width>
+      <width>108</width>
       <height>35</height>
       <font>
         <font family="Liberation Sans" style="BOLD" size="14.0">
@@ -370,9 +370,9 @@
         </action>
       </actions>
       <text>POWER ON</text>
-      <x>310</x>
+      <x>246</x>
       <y>43</y>
-      <width>130</width>
+      <width>108</width>
       <height>35</height>
       <font>
         <font family="Liberation Sans" style="BOLD" size="14.0">
@@ -390,13 +390,13 @@
         <action type="write_pv">
           <description>Reset</description>
           <pv_name>$(P):$(R):STATE_SP</pv_name>
-          <value>4</value>
+          <value>3</value>
         </action>
       </actions>
       <text>RESET</text>
-      <x>455</x>
+      <x>364</x>
       <y>43</y>
-      <width>130</width>
+      <width>108</width>
       <height>35</height>
       <font>
         <font family="Liberation Sans" style="BOLD" size="14.0">
@@ -407,6 +407,33 @@
         </color>
       </background_color>
       <tooltip>Reset power supply faults</tooltip>
+    </widget>
+    <widget type="action_button" version="3.0.0">
+      <name>InitBtn</name>
+      <actions>
+        <action type="write_pv">
+          <description>Init</description>
+          <pv_name>$(P):$(R):INIT</pv_name>
+          <value>1</value>
+        </action>
+      </actions>
+      <text>INIT</text>
+      <x>482</x>
+      <y>43</y>
+      <width>108</width>
+      <height>35</height>
+      <font>
+        <font family="Liberation Sans" style="BOLD" size="14.0">
+        </font>
+      </font>
+      <background_color>
+        <color red="150" green="200" blue="255">
+        </color>
+      </background_color>
+      <tooltip>Run the power supply initialization again (as at IOC start).
+While it runs the other supplies on the same line are not polled.</tooltip>
+      <show_confirm_dialog>true</show_confirm_dialog>
+      <confirm_message>Re-initialize $(R)? Polling of the other supplies on this line pauses meanwhile.</confirm_message>
     </widget>
     <widget type="label" version="2.0.0">
       <name>PolarityCtrlLbl_1</name>
